@@ -1,0 +1,39 @@
+/*# sourceMappingURL=data:application/json;charset=utf8;base64,eyJ2ZXJzaW9uIjozLCJmaWxlIjoiY3VzdG9tLmNzcyIsInNvdXJjZXMiOlsiY3VzdG9tLnNjc3MiXSwibmFtZXMiOltdLCJtYXBwaW5ncyI6IiJ9 */
+
+/*# sourceMappingURL=custom.css.map */
+:root {
+    --primary: #117a86;
+    --secondary: #dba640;
+    --white1: #fff;
+    --white2: #edecec;
+    --black1: #222;
+    --black2: #999;
+    --shadow: 0 7px 25px rgba(0, 0, 0, 0.08);
+}
+
+.sidebar-brand {
+    line-height: 1em !important; 
+    margin-top: 16px !important;
+}
+
+.brand-name {
+    font-size: 11px !important; 
+    margin-left: 6px !important;
+}
+
+.sidebar-menu>li.active>a {
+    background-color:#117a8630 !important;
+    color: var(--primary) !important;
+}
+
+.card.card-primary {
+    border-top:2px solid var(--primary) !important;
+}
+
+.btn-primary {
+    background-color: var(--primary) !important;
+}
+
+.btn-primary:hover {
+    background-color: var(--primary) !important;
+}

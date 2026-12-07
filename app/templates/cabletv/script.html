@@ -1,0 +1,70 @@
+<script type="text/javascript">
+    $(document).ready(function() {
+        function getCookie(name) {
+            var cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                var cookies = document.cookie.split(';');
+                for (var i = 0; i < cookies.length; i++) {
+                    var cookie = cookies[i].trim();
+                    // Does this cookie string begin with the name we want?
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+        var csrftoken = getCookie('csrftoken');
+        $('#cabletv_sub_col').hide();
+        $('#cabletv_provider').change(function() {
+            var cabletv_provider = $(this).val();
+            var dataBundleSelect = $('#cabletv_sub');
+            
+            $.ajax({
+                url: '{% url "filter_cabletv_subs" %}',
+                data: {
+                    'cabletv_provider': cabletv_provider
+                },
+                beforeSend: function() {
+                    dataBundleSelect.html('<option value="">Fetching Packages...</option>');
+                },
+                headers: {
+                    'X-CSRFToken': csrftoken
+                },
+                success: function(data) {
+                    $('#cabletv_sub_col').show();
+                    dataBundleSelect.html('<option value="">Select a Package</option>');
+                    $.each(data, function(index, item) {
+                        dataBundleSelect.append('<option value="' + item.merchant_id + '">' + item.name + ' - &#8358;' + item.cynox_price + '</option>');
+                    });
+                },
+                error: function(xhr) {
+                    dataBundleSelect.html('<option value="">Unable to fetch Packages. Please select a different cabletv provider or check your connection.</option>');
+                }
+            });
+        });
+
+        $('form').submit(function(event) {
+                event.preventDefault(); // Prevent form submission
+                var isValid = true;
+                $('.error').remove();
+            
+                if ($('#cabletv_provider').val() === '') {
+                    $('#cabletv_provider').after('<small class="error">This field is required.</small>');
+                    isValid = false;
+                }
+                if ($('#cabletv_sub').val() === '') {
+                    $('#cabletv_sub').after('<small class="error">This field is required.</small>');
+                    isValid = false;
+                }
+                if ($('#account_number').val() === '') {
+                    $('#account_number').after('<small class="error">This field is required.</small>');
+                    isValid = false;
+                }
+                if (isValid) {
+                    this.submit(); // Submit the form if validation passes
+                }
+            });
+    });
+</script>

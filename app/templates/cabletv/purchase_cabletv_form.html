@@ -1,0 +1,53 @@
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<style>
+    .error { color: red; }
+</style>
+<div class="row">
+    <div class="col-12 col-md-12 col-lg-12">
+        <div class="card card-primary">
+            <div class="card-header">
+                <h4>Cable TV Purchase</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">       
+                    {% csrf_token %}     
+                    <div class="row">
+                        <div class="col-12 col-md-12 col-lg-12">
+                            <div class="form-group">
+                                <label for="cabletv_provider">Cable TV Provider</label>
+                                <select class="custom-select" id="cabletv_provider" name="cabletv_provider" aria-describedby="ntypeHelpBlock">
+                                    <option selected value="">Select Your Cable TV Provider</option>
+                                    {% for provider in cabletv_providers %}
+                                        <option value="{{ provider.merchant_public_id }}">{{ provider.name }}</option>
+                                    {% endfor %}
+                                </select>
+                                <small id="ntypeHelpBlock" class="form-text text-muted">Please select an Cable TV Provider({% for provider in cabletv_providers %}{{ provider.name }}, {% endfor %})</small>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-12 col-lg-12" id="cabletv_sub_col">
+                            <div class="form-group">
+                                <label for="cabletv_sub">Select Package</label>
+                                <select class="custom-select" id="cabletv_sub" name="cabletv_sub" aria-describedby="packagesHelpBlock">
+                                    <option value="">Select Package</option>
+                                </select>
+                                <small id="packagesHelpBlock" class="form-text text-muted">Please select a package from our list of packages</small>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-12 col-lg-12" id="account_number_col">
+                            <div class="form-group">
+                                <label>Card Number or Account Number</label>
+                                <input type="text" name="account_number" id="account_number" class="form-control" placeholder="Card Number or Account Number" aria-describedby="account_numberHelpBlock">
+                                <small id="accountnumberHelpBlock" class="form-text text-muted">Enter your Card Number or account number</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="float: right;">
+                        <a href="{% url 'wallet' %}"><button class="btn btn-danger">Back</button></a>
+                        <button type="submit" class="btn btn-primary">BUY NOW</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% include "cabletv/script.html" %}

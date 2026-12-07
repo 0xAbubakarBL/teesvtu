@@ -1,0 +1,59 @@
+{% load static %}
+<style>
+    .card-services:hover {
+        scale: 1.03;
+        transition: 0.3s;
+    }
+</style>
+<div class="row" style="display: flex; justify-content: space-between;">
+    <div class="col-lg-2 col-md-6 col-6">
+        <a href="{% url 'mobile_data' %}">
+            <div class="card h-75 card-services" style="background-color: var(--primary);">
+                <div class="card-body" style="text-align: center;">
+                    <img src="{% static 'dashboard_assets/img/services/mobile-data.png' %}" width="45px" alt="">
+                    <h6 style="margin-top: 15px; color: white; text-decoration: none;">Mobile Data</h6>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-lg-2 col-md-6 col-6">
+        <a href="{% url 'airtime' %}">
+            <div class="card h-75 card-services" style="background-color: var(--primary);">
+                <div class="card-body" style="text-align: center;">
+                    <img src="{% static 'dashboard_assets/img/services/airtime.png' %}" width="45px" alt="">
+                    <h6 style="margin-top: 15px; color: white; text-decoration: none;">Airtime</h6>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-lg-2 col-md-6 col-6">
+        <a href="{% url 'internet' %}">
+            <div class="card h-75 card-services" style="background-color: var(--primary);">
+                <div class="card-body" style="text-align: center;">
+                    <img src="{% static 'dashboard_assets/img/services/internet.png' %}" width="48px" alt="">
+                    <h6 style="margin-top: 15px; color: white; text-decoration: none;">Internet</h6>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-lg-2 col-md-6 col-6">
+        <a href="{% url 'electricity' %}">
+            <div class="card h-75 card-services" style="background-color: var(--primary);">
+                <div class="card-body" style="text-align: center;">
+                    <img src="{% static 'dashboard_assets/img/services/electricity.png' %}" width="45px" alt="">
+                    <h6 style="margin-top: 15px; color: white; text-decoration: none;">Electricity</h6>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-lg-2 col-md-12 col-12">
+        <a href="{% url 'cabletv' %}">
+            <div class="card h-75 card-services" style="background-color: var(--primary);">
+                <div class="card-body" style="text-align: center;">
+                    <img src="{% static 'dashboard_assets/img/services/cable-tv.png' %}" width="45px" alt="">
+                    <h6 style="margin-top: 15px; color: white; text-decoration: none;">Cable TV</h6>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>

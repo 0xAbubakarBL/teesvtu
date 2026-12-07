@@ -1,0 +1,84 @@
+<script type="text/javascript">
+    $(document).ready(function() {
+        function getCookie(name) {
+            var cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                var cookies = document.cookie.split(';');
+                for (var i = 0; i < cookies.length; i++) {
+                    var cookie = cookies[i].trim();
+                    // Does this cookie string begin with the name we want?
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+        var csrftoken = getCookie('csrftoken');
+        $('#data_bundle_col').hide();
+        $('#mobile_operator').change(function() {
+            var mobile_operator = $(this).val();
+            var dataBundleSelect = $('#data_bundle');
+            
+            $.ajax({
+                url: '{% url "filter_data_bundles" %}',
+                data: {
+                    'mobile_operator': mobile_operator
+                },
+                beforeSend: function() {
+                    dataBundleSelect.html('<option value="">Fetching Data Bundles...</option>');
+                },
+                headers: {
+                    'X-CSRFToken': csrftoken
+                },
+                success: function(data) {
+                    $('#data_bundle_col').show();
+                    dataBundleSelect.html('<option value="">Select Data Bundle</option>');
+                    $.each(data, function(index, item) {
+                        dataBundleSelect.append('<option value="' + item.id + '">' + item.name + '</option>');
+                    });
+                },
+                error: function(xhr) {
+                    dataBundleSelect.html('<option value="">Unable to fetch data bundles. Please select a different mobile provider or check your connection.</option>');
+                }
+            });
+        });
+
+        $('form').submit(function(event) {
+                event.preventDefault(); // Prevent form submission
+                var mobileNumber = $('#phone_number').val();
+                var mobileNumberPattern = /^(\+234\d{10}|0\d{10})$/;
+                var isValid = true;
+                $('.error').remove();
+            
+                if ($('#mobile_operator').val() === '') {
+                    $('#mobile_operator').after('<small class="error">This field is required.</small>');
+                    isValid = false;
+                }
+                if ($('#data_type').val() === '') {
+                    $('#data_type').after('<small class="error">This field is required.</small>');
+                    isValid = false;
+                }
+                if ($('#data_bundle').val() === '') {
+                    $('#data_bundle').after('<small class="error">This field is required.</small>');
+                    isValid = false;
+                }
+                if ($('#phone_number').val() === '') {
+                    $('#phone_number').after('<small class="error">This field is required.</small>');
+                    isValid = false;
+                }
+                if ($('#port_status').val() === '') {
+                    $('#port_status').after('<small class="error">This field is required.</small>');
+                    isValid = false;
+                }
+                if (mobileNumber != '' & !mobileNumberPattern.test(mobileNumber)) {
+                    $('#phone_number').after('<small class="error">Invalid mobile number. It must start with \'+234\' followed by 10 digits or \'0\' followed by 10 digits.</small>');
+                    isValid = false;
+                }
+                if (isValid) {
+                    this.submit(); // Submit the form if validation passes
+                }
+            });
+    });
+</script>

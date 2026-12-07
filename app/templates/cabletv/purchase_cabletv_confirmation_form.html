@@ -1,0 +1,63 @@
+{% extends "dashboard_includes/base.html" %}
+{% block content %}
+{% load static %}
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<style>
+    .error { color: red; }
+</style>
+<div class="row">
+    <div class="col-12 col-md-12 col-lg-12">
+        <div class="card card-primary">
+            <div class="card-header">
+                <div>
+                    <h4>Confirm Cable TV Purchase Details</h4>
+                    <p>Please confirm all your details before payment</p>
+                </div>
+            </div>
+            <div class="card-body">
+                <form method="post">       
+                    {% csrf_token %}     
+                    <div class="row">
+                        <div class="col-12 col-md-12 col-lg-12" id="account_number_col">
+                            <div class="form-group">
+                                <label>User's Name</label>
+                                <input type="text" name="name" id="name" class="form-control" placeholder="Confirm Your Name Before Payment" aria-describedby="nameHelpBlock" value="{{user_name}}" readonly>
+                                <small id="nameHelpBlock" class="form-text text-muted">Confirm your name before payment</small>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-12 col-lg-6" id="provide_col">
+                            <div class="form-group">
+                                <label>Cable TV Provider's</label>
+                                <input type="text" name="provide" id="provide" class="form-control" placeholder="Confirm your provider before payment" aria-describedby="provideHelpBlock" value="{{provider.name}}" readonly>
+                                <small id="providerHelpBlock" class="form-text text-muted">Confirm your provider before payment</small>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-12 col-lg-6" id="account_number_col">
+                            <div class="form-group">
+                                <label>Card Number or Account Number</label>
+                                <input type="text" name="account_number" id="account_number" class="form-control" placeholder="Confirm your card number or account number before payment" aria-describedby="account_numberHelpBlock" value="{{account_number}}" readonly>
+                                <small id="accountnumberHelpBlock" class="form-text text-muted">Confirm your card number or account number before payment</small>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-12 col-lg-12" id="total_amount">
+                            <div class="form-group">
+                                <label>Total Price(&#8358)</label>
+                                {% if bundle.cynox_price == 0 %}
+                                    <input type="text" name="total_amount" id="total_amount" class="form-control" placeholder="Total Price" aria-describedby="total_amountHelpBlock" value="{{bundle.cynox_price}}">
+                                {% else %}
+                                    <input type="text" name="total_amount" id="total_amount" class="form-control" placeholder="Total Price" aria-describedby="total_amountHelpBlock" value="{{bundle.cynox_price}}" readonly>
+                                {% endif %}
+                                <small id="total_amountHelpBlock" class="form-text text-muted">Total Price(&#8358)</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="float: right;">
+                        <a href="{% url 'wallet' %}"><button class="btn btn-danger">Back</button></a>
+                        <button type="submit" class="btn btn-primary">BUY NOW</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock content %}

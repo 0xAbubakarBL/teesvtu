@@ -1,0 +1,143 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TEES VTU Platform</title>
+  <link rel="icon" type="image/x-icon" href="{% static 'dashboard_assets/img/tees_logo.png' %}" />
+  <style>
+    /* Reset & Base */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0a3d62, #38ada9);
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 0.5rem;
+    }
+
+    p.tagline {
+      font-size: 1.2rem;
+      margin-bottom: 2rem;
+      color: #dff9fb;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .tab-btn {
+      padding: 0.75rem 1.5rem;
+      background-color: #fff;
+      color: #0a3d62;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .tab-btn.active {
+      background-color: #38ada9;
+      color: #fff;
+    }
+
+    .form-section {
+      background-color: #fff;
+      color: #333;
+      padding: 2rem;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+
+    }
+
+    .form-section.active {
+      display: block;
+    }
+
+    form input {
+      width: 100%;
+      padding: 0.75rem;
+      margin: 0.5rem 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    form button {
+      width: 100%;
+      padding: 0.75rem;
+      background-color: #38ada9;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 1rem;
+    }
+
+    .footer {
+      margin-top: 3rem;
+      font-size: 0.9rem;
+      color: #dff9fb;
+    }
+
+    @media (max-width: 500px) {
+      h1 {
+        font-size: 2rem;
+      }
+
+      .tab-btn {
+        padding: 0.5rem 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>TEES VTU Platform</h1>
+  <p class="tagline">Fast, Reliable Mobile & Utility Top-Ups</p>
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('login')">Login</button>
+  </div>
+
+  <div id="login" class="form-section">
+    <h2>Login</h2>
+    <form method="POST" class="needs-validation" novalidate="" onsubmit="handleLogin(event)">
+      {{ form.non_field_errors }}
+      {% csrf_token %}
+      <input type="text" name="username" id="username" placeholder="Username" required />
+      {{ form.username.errors }}
+      <input type="password" name="password" id="password" placeholder="Password" required />
+      <button type="submit">Login</button>
+    </form>
+    Don't have an account? <a href="{% url 'register' %}" class="text login-link">Sign Up Now</a>
+  </div>
+
+  <div class="footer">&copy; 2025 TEES VTU. All rights reserved.</div>
+
+
+</body>
+
+</html>

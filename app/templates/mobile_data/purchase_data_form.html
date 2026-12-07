@@ -1,0 +1,63 @@
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<style>
+    .error { color: red; }
+</style>
+<div class="row">
+    <div class="col-12 col-md-12 col-lg-12">
+        <div class="card card-primary">
+            <div class="card-header">
+                <h4>Mobile Data Purchase</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">       
+                    {% csrf_token %}     
+                    <div class="row">
+                        <div class="col-12 col-md-12 col-lg-12">
+                            <div class="form-group">
+                                <label for="mobile_operator">Mobile Operator</label>
+                                <select class="custom-select" id="mobile_operator" name="mobile_operator" aria-describedby="ntypeHelpBlock">
+                                    <option selected value="">Select Your Mobile Operator</option>
+                                    {% for operator in mobile_operators %}
+                                        <option value="{{ operator.id }}">{{ operator.name }}</option>
+                                    {% endfor %}
+                                </select>
+                                <small id="ntypeHelpBlock" class="form-text text-muted">Please select a Mobile Operator({% for operator in mobile_operators %}{{ operator.name }}, {% endfor %})</small>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-12 col-lg-12" id="data_bundle_col">
+                            <div class="form-group">
+                                <label for="data_bundle">Data Bundle</label>
+                                <select class="custom-select" id="data_bundle" name="data_bundle" aria-describedby="databundlesHelpBlock">
+                                    <option value="">Select Data Bundle</option>
+                                </select>
+                                <small id="databundlesHelpBlock" class="form-text text-muted">Please select a data bundle from our list of data bundles</small>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-12 col-lg-6" id="phone_number_col">
+                            <div class="form-group">
+                                <label>Phone Number</label>
+                                <input type="text" name="phone_number" id="phone_number" class="form-control" placeholder="Phone Number" aria-describedby="phonenumberHelpBlock">
+                                <small id="phonenumberHelpBlock" class="form-text text-muted">Enter your phone number "+234XXXXXXXXXX" or "0XXXXXXXXXXX"</small>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-12 col-lg-6" id="port_status_col">
+                            <div class="form-group">
+                                <label>Port Status</label>
+                                <select class="custom-select" id="port_status" name="port_status" aria-describedby="portstatusHelpBlock">
+                                    <option value="false" selected>NO</option>
+                                    <option value="true">Yes</option>
+                                </select>
+                                <small id="portstatusHelpBlock" class="form-text text-muted">If you've ported your phone number from a certain network provider to another then please select "YES" else "NO"</small>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="float: right;">
+                        <a href="{% url 'wallet' %}"><button class="btn btn-danger">Back</button></a>
+                        <button type="submit" class="btn btn-primary">BUY NOW</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% include "mobile_data/script.html" %}

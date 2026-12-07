@@ -1,0 +1,45 @@
+{% extends "dashboard_includes/base.html" %}
+{% block content %}
+{% load static %}
+<section class="section">
+    <div class="section-body">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Purchases</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover" id="save-stage" style="width:100%;">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center">S/N</th>
+                                        <th>Name</th>
+                                        <th>Amount</th>
+                                        <th>Date</th>
+                                        <th>Transaction Type</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for tx in transactions %}
+                                    <tr>
+                                        <td class="p-0 text-center">{{ forloop.counter }}</td>
+                                        <td>{{ tx.name }}</td>
+                                        <td>&#8358;{{ tx.amount }}</td>
+                                        <td>{{ tx.timestamp|date:"d/m/Y" }}</td>
+                                        <td>
+                                            {{tx.transaction_type | title}}
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock content %}

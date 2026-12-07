@@ -1,0 +1,30 @@
+{% extends "dashboard_includes/base.html" %}
+{% block content %}
+{% load static %}
+<style>
+    @media (max-width: 575px) {
+
+        /* CSS that should be displayed if width is equal to or less than 800px goes here */
+        .show-only-desktop {
+            display: none;
+        }
+
+        .account-buttons {
+            display: flex;
+            justify-content: space-between;
+        }
+    }
+</style>
+<section class="section">
+    <div class="section-body">
+        {% include "wallet/top_cards.html" %}
+        {% include "wallet/services.html" %}
+        <div class="row">
+            {% include "wallet/transactions.html" %}
+            {% include "wallet/top-ups.html" %}
+        </div>
+    </div>
+</section>
+{% include "wallet/withdraw_modal.html" %}
+{% include "wallet/deposit_modal.html" %}
+{% endblock content %}

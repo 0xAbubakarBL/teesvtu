@@ -1,0 +1,65 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+
+<!-- index.html  21 Nov 2019 03:44:50 GMT -->
+
+<head>
+  <meta charset="UTF-8">
+  <meta content="width=device-width, initial-scale=1, maximum-scale=1, shrink-to-fit=no" name="viewport">
+  <title>TEES VTU - Client Dashboard</title>
+  <!-- General CSS Files -->
+  <link rel="stylesheet" href="{% static 'dashboard_assets/css/app.min.css' %}">
+  <link rel="stylesheet" href="{% static 'dashboard_assets/bundles/datatables/datatables.min.css' %}">
+  <link rel="stylesheet"
+    href="{% static 'dashboard_assets/bundles/datatables/DataTables-1.10.16/css/dataTables.bootstrap4.min.css' %}">
+  <!-- Template CSS -->
+  <link rel="stylesheet" href="{% static 'dashboard_assets/css/style.css' %}">
+  <link rel="stylesheet" href="{% static 'dashboard_assets/css/components.css' %}">
+  <!-- Custom style CSS -->
+  <link rel="stylesheet" href="{% static 'dashboard_assets/css/custom.css' %}">
+  <link rel="stylesheet" href="{% static 'dashboard_assets/bundles/izitoast/css/iziToast.min.css' %}">
+  <link rel='shortcut icon' type='image/x-icon' href="{% static 'dashboard_assets/img/tees_logo.png' %}" />
+</head>
+
+<body>
+  <div class="loader"></div>
+  <div id="app">
+    <div class="main-wrapper main-wrapper-1">
+      {% include 'dashboard_includes/navbar.html' %}
+      {% include 'dashboard_includes/messaging.html' %}
+      {% include 'dashboard_includes/sidebar.html' %}
+      <div class="main-content">
+        {% block content %}
+
+        {% endblock %}
+      </div>
+      {% include 'dashboard_includes/footer.html' %}
+    </div>
+  </div>
+
+  <!-- General JS Scripts -->
+  <script src="{% static 'dashboard_assets/bundles/izitoast/js/iziToast.min.js' %}"></script>
+  <script src="{% static 'dashboard_assets/js/app.min.js' %}"></script>
+  <!-- JS Libraies -->
+  <script src="{% static 'dashboard_assets/bundles/datatables/datatables.min.js' %}"></script>
+  <script
+    src="{% static 'dashboard_assets/bundles/datatables/DataTables-1.10.16/js/dataTables.bootstrap4.min.js' %}"></script>
+  <script src="{% static 'dashboard_assets/bundles/apexcharts/apexcharts.min.js' %}"></script>
+  <script src="{% static 'dashboard_assets/bundles/jquery-ui/jquery-ui.min.js' %}"></script>
+  <!-- Page Specific JS File -->
+  <script src="{% static 'dashboard_assets/js/page/index.js' %}"></script>
+  <script src="{% static 'dashboard_assets/js/page/datatables.js' %}"></script>
+  <script src="{% static 'dashboard_assets/js/page/forms-advanced-forms.js' %}"></script>
+  <script src="{% static 'dashboard_assets/js/page/widget-chart.js' %}"></script>
+  <!-- Template JS File -->
+  <script src="{% static 'dashboard_assets/js/scripts.js' %}"></script>
+  <!-- Custom JS File -->
+  <script src="{% static 'dashboard_assets/js/custom.js' %}"></script>
+</body>
+
+
+<!-- index.html  21 Nov 2019 03:47:04 GMT -->
+
+</html>

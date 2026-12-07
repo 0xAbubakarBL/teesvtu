@@ -1,0 +1,70 @@
+<script type="text/javascript">
+    $(document).ready(function() {
+        function getCookie(name) {
+            var cookieValue = null;
+            if (document.cookie && document.cookie !== '') {
+                var cookies = document.cookie.split(';');
+                for (var i = 0; i < cookies.length; i++) {
+                    var cookie = cookies[i].trim();
+                    // Does this cookie string begin with the name we want?
+                    if (cookie.substring(0, name.length + 1) === (name + '=')) {
+                        cookieValue = decodeURIComponent(cookie.substring(name.length + 1));
+                        break;
+                    }
+                }
+            }
+            return cookieValue;
+        }
+        var csrftoken = getCookie('csrftoken');
+        $('#internet_sub_col').hide();
+        $('#internet_provider').change(function() {
+            var internet_provider = $(this).val();
+            var dataBundleSelect = $('#internet_sub');
+            
+            $.ajax({
+                url: '{% url "filter_internet_subs" %}',
+                data: {
+                    'internet_provider': internet_provider
+                },
+                beforeSend: function() {
+                    dataBundleSelect.html('<option value="">Fetching Packages...</option>');
+                },
+                headers: {
+                    'X-CSRFToken': csrftoken
+                },
+                success: function(data) {
+                    $('#internet_sub_col').show();
+                    dataBundleSelect.html('<option value="">Select a Package</option>');
+                    $.each(data, function(index, item) {
+                        dataBundleSelect.append('<option value="' + item.merchant_id + '">' + item.name + ' - &#8358;' + item.cynox_price + '</option>');
+                    });
+                },
+                error: function(xhr) {
+                    dataBundleSelect.html('<option value="">Unable to fetch Packages. Please select a different internet provider or check your connection.</option>');
+                }
+            });
+        });
+
+        $('form').submit(function(event) {
+                event.preventDefault(); // Prevent form submission
+                var isValid = true;
+                $('.error').remove();
+            
+                if ($('#internet_provider').val() === '') {
+                    $('#internet_provider').after('<small class="error">This field is required.</small>');
+                    isValid = false;
+                }
+                if ($('#internet_sub').val() === '') {
+                    $('#internet_sub').after('<small class="error">This field is required.</small>');
+                    isValid = false;
+                }
+                if ($('#account_number').val() === '') {
+                    $('#account_number').after('<small class="error">This field is required.</small>');
+                    isValid = false;
+                }
+                if (isValid) {
+                    this.submit(); // Submit the form if validation passes
+                }
+            });
+    });
+</script>

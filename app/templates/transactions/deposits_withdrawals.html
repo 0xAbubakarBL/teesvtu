@@ -1,0 +1,45 @@
+{% extends "dashboard_includes/base.html" %}
+{% block content %}
+{% load static %}
+<section class="section">
+    <div class="section-body">
+        <div class="row">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h4>Deposits and Withdrawals</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-striped table-hover" id="save-stage" style="width:100%;">
+                                <thead>
+                                    <tr>
+                                        <th class="text-center">S/N</th>
+                                        <th>Amount</th>
+                                        <th>Date</th>
+                                        <th>Type</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for tx in deposits_withdrawals %}
+                                    <tr>
+                                        <td class="p-0 text-center">{{ forloop.counter }}</td>
+                                        <td><b>&#8358;{{ tx.amount }}</b></td>
+                                        <td>{{ tx.timestamp|date:"d/m/Y" }}</td>
+                                        <td>
+                                            <div
+                                                class="badge badge-{% if tx.transaction_type == 'deposit' %}success{% else %}danger{% endif %}">
+                                                {{ tx.transaction_type|title }}</div>
+                                        </td>
+                                    </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock content %}

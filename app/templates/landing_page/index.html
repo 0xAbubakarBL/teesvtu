@@ -1,0 +1,611 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>TEES VTU — VTU Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/x-icon" href="{% static 'dashboard_assets/img/tees_logo.png' %}" />
+    <style>
+        :root {
+            --primary: #117a86;
+            --accent: #10b6a7;
+            --muted: #8aa4a6;
+            --bg-soft: #f1f7f7;
+            --card-bg: #ffffff;
+            --radius: 14px;
+            --glass: rgba(255, 255, 255, 0.7);
+        }
+
+        html,
+        body {
+            height: 100%;
+        }
+
+        body {
+            font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+            color: #17353a;
+            background: #ffffff;
+        }
+
+        /* NAV */
+        .navbar {
+            padding: 1rem 2rem;
+        }
+
+        .navbar-brand {
+            font-weight: 800;
+            color: var(--primary);
+            letter-spacing: 0.6px
+        }
+
+        .nav-link {
+            color: #234;
+            font-weight: 600
+        }
+
+        .btn-primary-custom {
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            border: none;
+            box-shadow: 0 6px 18px rgba(17, 122, 134, 0.15);
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, #0fb29f 0%, #0f9ca2 35%, #0b9aa7 100%);
+            color: white;
+            padding: 5rem 0 6rem;
+            position: relative;
+            overflow: hidden
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            line-height: 1.02
+        }
+
+        .hero p.lead {
+            opacity: 0.95;
+            color: rgba(255, 255, 255, 0.95);
+            max-width: 640px
+        }
+
+        .hero .cta-row {
+            margin-top: 1.6rem
+        }
+
+        .stats {
+            margin-top: 2.5rem;
+            color: rgba(255, 255, 255, 0.92)
+        }
+
+        .hero-illustration {
+            position: absolute;
+            right: 3%;
+            top: 40px;
+            width: 520px;
+            height: auto;
+            border-radius: 18px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.02));
+            box-shadow: 0 20px 50px rgba(5, 50, 50, 0.12);
+            padding: 3rem
+        }
+
+        .device-graphic {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        /* FEATURES */
+        .why-section {
+            padding: 3.5rem 0
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 1.25rem;
+            box-shadow: 0 6px 20px rgba(10, 30, 30, 0.04);
+            border: 1px solid rgba(15, 90, 95, 0.03);
+        }
+
+        .feature-card:hover {
+            scale: 0.95;
+        }
+
+        .feature-icon {
+            height: 44px;
+            width: 44px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            background-color: #0bb6a52c;
+            margin-bottom: 15px;
+        }
+
+        /* SERVICES */
+        .services {
+            background: var(--bg-soft);
+            padding: 3.5rem 0
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.4rem;
+            box-shadow: 0 8px 24px rgba(18, 40, 40, 0.03);
+            border: 1px solid rgba(10, 30, 30, 0.02);
+            text-align: center;
+        }
+
+        .service-card:hover {
+            scale: 0.95;
+        }
+
+        .service-icon {
+            height: 48px;
+            width: 48px;
+            border-radius: 10px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: #2f8282;
+            color: #fff;
+            margin-bottom: 10px;
+        }
+
+        /* HOW IT WORKS */
+        .steps {
+            padding: 3.5rem 0
+        }
+
+        .step-circle {
+            height: 56px;
+            width: 56px;
+            border-radius: 50%;
+            background: #e9fbfb;
+            color: var(--primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700
+        }
+
+        /* CTA BANNER */
+        .cta-banner {
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            color: white;
+            padding: 3.2rem 0;
+            border-radius: 10px;
+            margin-top: 1rem
+        }
+
+        /* FOOTER */
+        footer {
+            padding: 2.5rem 0;
+            color: #6b7c7d;
+            background: transparent
+        }
+
+        /* Small screens */
+        @media (max-width:991.98px) {
+            .hero h1 {
+                font-size: 2.25rem
+            }
+
+            .hero-illustration {
+                position: relative;
+                width: 100%;
+                right: auto;
+                margin-top: 1.75rem;
+            }
+        }
+
+        /* animations */
+        .fade-up {
+            transform: translateY(18px);
+            opacity: 0;
+            transition: all 600ms cubic-bezier(.2, .9, .2, 1)
+        }
+
+        .fade-up.in-view {
+            transform: none;
+            opacity: 1
+        }
+
+        .float-anim {
+            animation: float 6s ease-in-out infinite
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0)
+            }
+
+            50% {
+                transform: translateY(-8px)
+            }
+
+            100% {
+                transform: translateY(0)
+            }
+        }
+
+        /* little utilities */
+        .muted-small {
+            color: var(--muted);
+            font-size: .95rem
+        }
+
+        .pill {
+            padding: .45rem .75rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, 0.06)
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-light">
+        <div class="container">
+            <a class="navbar-brand" href="#"><img src="{% static 'dashboard_assets/img/tees_logo_text.png' %}"
+                    height="30px" alt=""></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navMenu">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+                    <li class="nav-item"><a class="nav-link" href="#features">Features</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#how">How It Works</a></li>
+                    {% if user.is_authenticated %}
+                    <li class="nav-item ms-2"><a class="btn btn-danger btn-sm" href="{% url 'logout' %}">Logout</a></li>
+                    <li class="nav-item ms-2"><a class="btn btn-primary btn-sm btn-primary-custom"
+                            href="{% url 'wallet' %}">Dashboard</a></li>
+                    {% else %}
+                    <li class="nav-item"><a class="nav-link" href="{% url 'login' %}">Login</a></li>
+                    <li class="nav-item ms-2"><a class="btn btn-primary btn-sm btn-primary-custom"
+                            href="{% url 'register' %}">Get
+                            Started</a></li>
+                    {% endif %}
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <h1 class="display-5">Seamless Virtual<br>Top-Up Services at<br>Your Fingertips</h1>
+                    <p class="lead">Buy airtime, data, pay bills, and manage subscriptions instantly. Fast, secure, and
+                        reliable
+                        service for all your digital needs.</p>
+
+                    <div class="cta-row d-flex gap-3 align-items-center">
+                        {% if user.is_authenticated %}
+                        <a class="btn btn-warning btn-lg"
+                            style="background:#ff8a3d;border:none;box-shadow:0 8px 30px rgba(255,138,61,0.14); color: #fff;"
+                            href="{% url 'wallet' %}">Go to Dashboard</a>
+                        {% else %}
+                        <a class="btn btn-warning btn-lg"
+                            style="background:#ff8a3d;border:none;box-shadow:0 8px 30px rgba(255,138,61,0.14); color: #fff;"
+                            href="{% url 'register' %}">Get
+                            Started</a>
+                        <a class="btn btn-outline-light btn-lg" href="{% url 'login' %}">Login to Account</a>
+                        {% endif %}
+                    </div>
+
+                    <div class="stats d-flex gap-4 mt-4">
+                        <div class="text-center">
+                            <div style="font-weight:800;font-size:25px">50K+</div>
+                            <p style="font-size: 12px;">Active Users</p>
+                        </div>
+                        <div class="text-center">
+                            <div style="font-weight:800;font-size:25px">99.9%</div>
+                            <p style="font-size: 12px;">Uptime</p>
+                        </div>
+                        <div class="text-center">
+                            <div style="font-weight:800;font-size:25px">24/7</div>
+                            <p style="font-size: 12px;">Support</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="hero-illustration float-anim">
+                        <div class="device-graphic text-center">
+                            <!-- stylized mockup -->
+                            <div style="width:90%;">
+                                <div
+                                    style="height:80px;border-radius:12px;background:linear-gradient(90deg,#0bb6a5,#36c8b7);box-shadow:inset 0 -6px 18px rgba(0,0,0,0.06);margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;padding:14px;color:white;font-weight:700">
+                                    <div>Account Balance</div>
+                                    <div>₦12,450</div>
+                                </div>
+                                <div style="display:flex;gap:12px;">
+                                    <div
+                                        style="flex:1;height:90px;border-radius:10px;background:#ffffff22;backdrop-filter:blur(4px);padding:12px;color:#eafaf8;display:flex;flex-direction:column;justify-content:center">
+                                        Airtime<br><small class="muted-small">MTN, GLO, AIRTEL</small></div>
+                                    <div
+                                        style="flex:1;height:90px;border-radius:10px;background:#ffffff22;backdrop-filter:blur(4px);padding:12px;color:#eafaf8;display:flex;flex-direction:column;justify-content:center">
+                                        Data<br><small class="muted-small">Daily, Weekly, Monthly</small></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="features" class="why-section">
+            <div class="container">
+                <div class="text-center mb-4">
+                    <h3 style="font-weight:700">Why Choose TEES?</h3>
+                    <p class="muted-small">Experience the best VTU platform with cutting-edge features designed for your
+                        convenience</p>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="feature-card fade-up">
+                            <div>
+                                <div class="feature-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+                                <div>
+                                    <h6 style="margin-bottom:0.25rem">Instant Delivery</h6>
+                                    <div class="muted-small">Lightning-fast transactions completed within seconds</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                        <div class="feature-card fade-up">
+                            <div>
+                                <div class="feature-icon"><i class="bi bi-shield-lock-fill"></i></div>
+                                <div>
+                                    <h6 style="margin-bottom:0.25rem">100% Secure</h6>
+                                    <div class="muted-small">Bank-grade encryption to protect your transactions</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                        <div class="feature-card fade-up">
+                            <div>
+                                <div class="feature-icon"><i class="bi bi-currency-dollar"></i></div>
+                                <div>
+                                    <h6 style="margin-bottom:0.25rem">Best Rates</h6>
+                                    <div class="muted-small">Competitive pricing with no hidden charges</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-3">
+                        <div class="feature-card fade-up">
+                            <div>
+                                <div class="feature-icon"><i class="bi bi-headset"></i></div>
+                                <div>
+                                    <h6 style="margin-bottom:0.25rem">24/7 Support</h6>
+                                    <div class="muted-small">Round-the-clock customer support at your service</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="services" class="services">
+            <div class="container">
+                <div class="text-center mb-4">
+                    <h3 style="font-weight:700">Our Services</h3>
+                    <p class="muted-small">All your digital payment needs in one platform</p>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="service-card">
+                            <div class="service-icon" style="background: var(--primary);"><i class="bi bi-phone"></i>
+                            </div>
+                            <div>
+                                <h6 style="margin-bottom:.2rem">Airtime Top-Up</h6>
+                                <div class="muted-small">Recharge airtime for all major networks instantly. Support for
+                                    MTN, Glo,
+                                    Airtel, and 9Mobile.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="service-card">
+                            <div class="service-icon" style="background: rgb(175, 87, 219)"><i class="bi bi-wifi"></i>
+                            </div>
+                            <div>
+                                <h6 style="margin-bottom:.2rem">Data Bundles</h6>
+                                <div class="muted-small">Purchase affordable data plans for browsing, streaming, and
+                                    downloading.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-4">
+                        <div class="service-card">
+                            <div class="service-icon"><i class="bi bi-hdd-network"></i></div>
+                            <div>
+                                <h6 style="margin-bottom:.2rem">Internet Bills</h6>
+                                <div class="muted-small">Pay for ISP subscriptions seamlessly. Support for all major
+                                    ISPs.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-6">
+                        <div class="service-card">
+                            <div class="service-icon" style="background: rgb(250, 131, 46);"><i
+                                    class="bi bi-lightning-charge"></i>
+                            </div>
+                            <div>
+                                <h6 style="margin-bottom:.2rem">Electricity Bills</h6>
+                                <div class="muted-small">Pay your electricity bills quickly and conveniently. Support
+                                    for prepaid and
+                                    postpaid meters.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 col-lg-6">
+                        <div class="service-card">
+                            <div class="service-icon" style="background: rgb(46, 94, 250);"><i
+                                    class="bi bi-tv-fill"></i></div>
+                            <div>
+                                <h6 style="margin-bottom:.2rem">Cable TV</h6>
+                                <div class="muted-small">Subscribe to DSTV, GOTV, Startimes, and other cable services
+                                    <br> with ease.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <section id="how" class="steps">
+            <div class="container text-center">
+                <h3 style="font-weight:700">How It Works</h3>
+                <p class="muted-small">Get started in three simple steps</p>
+
+                <div class="row align-items-center mt-4">
+                    <div class="col-md-4 text-center fade-up">
+                        <div class="mb-3">
+                            <div class="step-circle mx-auto">01</div>
+                        </div>
+                        <h4>Create Account</h6>
+                            <p class="muted-small">Sign up for free and verify your account. No complex process, get
+                                started in
+                                minutes.
+                            </p>
+                    </div>
+
+                    <div class="col-md-4 text-center fade-up">
+                        <div class="mb-3">
+                            <div class="step-circle mx-auto">02</div>
+                        </div>
+                        <h4>Fund Wallet</h6>
+                            <p class="muted-small">Add money to your wallet using bank transfer, card payment, or USSD.
+                                Instant
+                                funding
+                                available.</p>
+                    </div>
+
+                    <div class="col-md-4 text-center fade-up">
+                        <div class="mb-3">
+                            <div class="step-circle mx-auto">03</div>
+                        </div>
+                        <h4>Start Transacting</h6>
+                            <p class="muted-small">Purchase airtime, data, pay bills and enjoy instant delivery. Track
+                                transactions in
+                                real-time.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container">
+            <div class="cta-banner text-center">
+                <h4 style="font-weight:700">Ready to Get Started?</h4>
+                <p class="">Join thousands of satisfied customers who trust TEES for their VTU needs</p>
+                {% if user.is_authenticated %}
+                <a class="btn btn-warning btn-lg" style="background:#ff8a3d;border:none; color: white;"
+                    href="{% url 'wallet' %}">Go to Wallet</a>
+                {% else %}
+                <a class="btn btn-warning btn-lg" style="background:#ff8a3d;border:none; color: white;"
+                    href="{% url 'register' %}">Create Account</a>
+                {% endif %}
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-3">
+                    <h5 style="font-weight:700">TEES</h5>
+                    <p class="muted-small">Your trusted partner for seamless virtual top-up services. Fast, secure, and
+                        reliable.
+                    </p>
+                    <div class="d-flex gap-2">
+                        <i class="bi bi-facebook"></i>
+                        <i class="bi bi-twitter"></i>
+                        <i class="bi bi-instagram"></i>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h6 style="font-weight:700">Services</h6>
+                    <ul class="list-unstyled muted-small">
+                        <li>Mobile Data</li>
+                        <li>Airtime</li>
+                        <li>Internet Subscription</li>
+                        <li>Electricity Bills</li>
+                    </ul>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <h6 style="font-weight:700">Contact</h6>
+                    <p class="muted-small">1st Avenue, Abuja, Nigeria<br>+234 800 123 4567<br>support@teesvtu.com
+                    </p>
+                </div>
+            </div>
+            <div class="text-center mt-3" style="border-top:1px solid #eef6f6;padding-top:16px;color:#92aeb0">© 2025
+                TEES VTU
+                Platform. All rights reserved.</div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // simple scroll reveal for elements with .fade-up
+        function revealOnScroll() {
+            const els = document.querySelectorAll('.fade-up');
+            const obs = new IntersectionObserver((entries) => {
+                entries.forEach(e => {
+                    if (e.isIntersecting) { e.target.classList.add('in-view'); obs.unobserve(e.target); }
+                });
+            }, { threshold: 0.12 });
+            els.forEach(el => obs.observe(el));
+        }
+
+        revealOnScroll();
+
+        // smooth scroll for nav links
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                if (href.length > 1) { e.preventDefault(); document.querySelector(href).scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+            })
+        })
+    </script>
+</body>
+
+</html>

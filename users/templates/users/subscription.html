@@ -1,0 +1,102 @@
+{% extends "users_includes/base.html" %}
+{% block stuff %}
+<style>
+    input[type="text"]
+    {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      background-color: white;
+      color: black;
+    }
+    button[type="submit"] {
+      background-color: #18d26e;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      cursor: pointer;
+      border-radius: 4px;
+      margin-top: 10px;
+    }
+    
+    button[type="submit"]:hover {
+      transition: 1s;
+      background-color: black;
+    }
+    .btn-buy {
+      background-color: #18d26e;
+      border: none;
+      padding: 10px 20px;
+      cursor: pointer;
+      border-radius: 4px;
+      text-decoration: none;
+      color: white;
+    }
+
+    .btn-buy:hover{
+      transition: 1s;
+      background-color: black;
+      color: white;
+    }
+    label {
+      display: block;
+      font-weight: bold;
+      color: black;
+    }
+</style>
+<div class="col-xl-9 col-lg-9 col-md-12 col-sm-12 col-12">
+    <div class="card h-100">
+      <div class="card-body">
+        <div class="row">
+            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+                <h3 class="mb-2 page-headingg">Subscription</h3>
+                <h6>From her you can manage your account and re-subscribe.</h6><br>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+            </div>
+                <h6>Hello {{ sub.user.username }}. You have <span style="color: #18d26e; font-size: 25px;">{{ sub.expiring_on|timeuntil }}</span> time left on your subscription</h6><br>
+                
+        </div>
+        <div class="row">
+            
+            <form method="POST">
+                <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+                    <h3 class="mb-2 page-headingg" style="margin-top: 50px;">Link Telegram Username</h3>
+                    <h6>From here you can change the telegram username linked to the account.</h6>
+                    <h6>Please enter your telegram username below. <br> For example myusername</h6><br>
+                </div>
+                {% csrf_token %}
+                {{ form.telegram_username }}
+                
+                <button type="submit">Change Username</button>
+            </form>
+        </div>
+      <div class="row" style="margin-top: 60px;">
+        <div class="col-xl-12 col-lg-12 col-md-12 col-sm-12 col-12">
+            <h3 class="mb-2 page-headingg">Re-Subscribe</h3>
+            <h6>From here you can re-subscribe your plan or subscribe to a new plan.</h6><br>
+        </div>
+        {% for price in pricing %}
+        <div class="col-lg-5 col-md-6 mt-4 mt-lg-0" data-aos="fade-up" data-aos-delay="{{ forloop.counter }}00" style="background-color: #f8f8f8; margin: 20px; padding: 50px; border-radius: 5px;">
+            <div class="box">
+            <h4>{{ price.name }}</h4>
+            {% if price.discount > 0 %}
+            <h6><strike style="color: gray; font-size: 20px;">${{ price.price }}</strike><sup>  $</sup>{{ price.price_percentage }}<span> / {{ price.per }}</span></h6>
+            {% else %}
+            <h6><sup>$</sup>{{ price.price_percentage }}<span> / {{ price.per }}</span></h6>
+            {% endif %}
+            <div class="btn-wrap" style="margin-top: 30px;">
+                <a href="{% url 'checkout' price.id %}" class="btn-buy">Buy Now</a>
+            </div>
+            </div>
+        </div>
+        {% endfor %}
+    
+      </div>
+    </div>
+</div>
+{% endblock stuff %}

@@ -1,0 +1,99 @@
+<div class="row">
+  <div class="col-lg-6 col-md-6 col-sm-6 col-12">
+    <div class="card card-statistic-1 ">
+      <div class="card-icon l-bg-green">
+        <i class="fas fa-wallet"></i>
+      </div>
+      <div class="card-wrap">
+        <div class="padding-20">
+          <div class="text-right">
+            <h3 class="font-light mb-0">
+              <i class="ti-arrow-up text-success"></i> &#8358;{{ request.user.balance }}
+            </h3>
+            <h4 class="text-muted">Wallet Balance</h4>
+          </div>
+        </div>
+      </div>
+      <hr>
+      <div class="card-footer text-right account-buttons" style="padding-bottom: -100px;">
+        <button type="button" class="btn btn-icon icon-left btn-danger" data-toggle="modal"
+          data-target="#withdrawModal"><i class="fas fa-minus"></i>Withdraw</button>
+        <button type="button" class="btn btn-icon icon-left btn-success" data-toggle="modal"
+          data-target="#depositModal"><i class="fas fa-plus"></i>Deposit</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-6 show-only-desktop">
+    <div class="row">
+      <div class="col-lg-6 col-md-6 col-sm-6 col-12">
+        <div class="card card-statistic-1">
+          <div class="card-icon l-bg-purple">
+            <i class="fas fa-cart-plus"></i>
+          </div>
+          <div class="card-wrap">
+            <div class="padding-20">
+              <div class="text-right">
+                <h3 class="font-light mb-0">
+                  <i class="ti-arrow-up text-success"></i> {{ transactions.count }}
+                </h3>
+                <span class="text-muted">Transactions</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 col-md-6 col-sm-6 col-12">
+        <div class="card card-statistic-1">
+          <div class="card-icon l-bg-green">
+            <i class="fas fa-hiking"></i>
+          </div>
+          <div class="card-wrap">
+            <div class="padding-20">
+              <div class="text-right">
+                <h3 class="font-light mb-0">
+                  <i class="ti-arrow-up text-success"></i>&#8358;{{ total_transaction_sum|floatformat:2 }}
+                </h3>
+                <span class="text-muted">Transactions</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 col-md-6 col-sm-6 col-12">
+        <div class="card card-statistic-1">
+          <div class="card-icon l-bg-green">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <div class="card-wrap">
+            <div class="padding-20">
+              <div class="text-right">
+                <h3 class="font-light mb-0">
+                  <i class="ti-arrow-up text-success"></i> {{ deposits.count }}
+                </h3>
+                <span class="text-muted">Top-Ups</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6 col-md-6 col-sm-6 col-12">
+        <div class="card card-statistic-1">
+          <div class="card-icon l-bg-orange">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <div class="card-wrap">
+            <div class="padding-20">
+              <div class="text-right">
+                <h3 class="font-light mb-0">
+                  <i class="ti-arrow-up text-success"></i> {{ withdrawals.count }}
+                </h3>
+                <span class="text-muted">Withdrawals</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

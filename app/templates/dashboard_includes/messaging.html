@@ -1,0 +1,36 @@
+{% load static %}
+{% if messages %}
+<link rel="stylesheet" href="{% static 'dashboard_assets/bundles/izitoast/css/iziToast.min.css' %}">
+<script src="{% static 'dashboard_assets/bundles/izitoast/js/iziToast.min.js' %}"></script>
+    {% for message in messages %}
+        {% if message.tags == 'success' %}
+            <script>
+                iziToast.success({
+                    title: '{{ message|safe|escape }}',
+                    position: 'topRight'
+                });
+            </script>
+        {% elif message.tags == 'info' %}
+            <script>
+                iziToast.info({
+                    title: '{{ message|safe|escape }}',
+                    position: 'topRight'
+                });
+            </script>
+        {% elif message.tags == 'error' %}
+            <script>
+                iziToast.error({
+                    title: '{{ message|safe|escape }}',
+                    position: 'topRight'
+                });
+            </script>
+        {% elif message.tags == 'warning' %}
+            <script>
+                iziToast.warning({
+                    title: '{{ message|safe|escape }}',
+                    position: 'topRight'
+                });
+            </script>
+        {% endif %}
+    {% endfor %}
+{% endif %}    
