@@ -1,6 +1,6 @@
-# Cynox VTU
+# Tees VTU
 
-Cynox VTU is a Django web application for Nigerian virtual top-up and bill-payment services. Customers can create accounts, manage a wallet, review transactions, and purchase airtime, mobile data, internet subscriptions, cable TV, and electricity. The application uses Paystack for wallet funding and CPS.ng for VTU and biller services; the Django apps are `users` (accounts and profiles) and `app` (wallet, purchases, and transaction history).
+Tees VTU is a Django web application for Nigerian virtual top-up and bill-payment services. Customers can create accounts, manage a wallet, review transactions, and purchase airtime, mobile data, internet subscriptions, cable TV, and electricity. The application uses Paystack for wallet funding and CPS.ng for VTU and biller services; the Django apps are `users` (accounts and profiles) and `app` (wallet, purchases, and transaction history).
 
 ## Project layout
 
